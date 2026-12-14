@@ -25,7 +25,10 @@ button.btn{cursor:pointer;font-family:inherit}
   <div class="wrap">
     <nav>
       <a class="brand" href="#inicio">Reencontrando Jesus</a>
-      <div class="links">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="links" id="menu-links">
         <a href="#jesus">O Mestre</a>
         <a href="#redes">Redes</a>
         <a href="#livro">O livro</a>
@@ -156,6 +159,8 @@ button.btn{cursor:pointer;font-family:inherit}
   </div>
 </footer>
 
+<button id="topo" class="to-top" type="button" aria-label="Voltar ao topo">↑</button>
+
 <script src="script.js"></script>
 <script>
 // Mostra o e-mail só depois do clique (montado aqui, não fica escrito direto na página).
@@ -169,6 +174,30 @@ document.querySelectorAll('.mail-btn').forEach(function (b) {
     o.textContent = ''; o.appendChild(a);
     b.hidden = true;
   });
+});
+
+// Menu mobile
+var toggle = document.querySelector('.menu-toggle');
+var menu = document.getElementById('menu-links');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+}
+toggle.addEventListener('click', function () {
+  setMenu(!menu.classList.contains('open'));
+});
+menu.querySelectorAll('a').forEach(function (a) {
+  a.addEventListener('click', function () { setMenu(false); });
+});
+
+// Botão de topo
+var topo = document.getElementById('topo');
+window.addEventListener('scroll', function () {
+  topo.classList.toggle('show', window.scrollY > 300);
+}, { passive: true });
+topo.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 </script>
 </body>
