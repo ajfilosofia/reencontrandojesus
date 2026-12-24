@@ -123,3 +123,7 @@ footer b{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:#fff8e7
 .video{max-width:800px;margin-inline:auto}
 .video .ratio{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.15);margin-top:28px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.natal{max-width:640px;margin:0 auto}
+.natal img{display:block;width:100%;height:auto;border-radius:12px}
+.natal figcaption{margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.35;color:var(--primary)}
